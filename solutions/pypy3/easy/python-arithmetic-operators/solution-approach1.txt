@@ -7,6 +7,12 @@
 # Language    pypy3
 # Status      Accepted
 # Submitted   2026-12-13, 05:38 p.m.
+# Technique   basic-arithmetic-operations
+# Time        O(1)
+# Space       O(1)
+# Insight     The implementation performs standard arithmetic operations on two input integers and prints the results sequentially as required by the problem statement.
+# Interview   Before: "How would you compute the sum, difference, and product of two integers?" After: "I read the inputs using input() and apply the +, -, and * operators. This approach runs in O(1) time and O(1) space, handling the required arithmetic operations efficiently for any two given integers."
+# Pitfalls    (1) Failing to convert input strings to integers using int() before performing arithmetic operations.  (2) Printing the difference as b - a instead of the required a - b order.
 # ──────────────────────────────────────────────────
 
 if __name__ == '__main__':
