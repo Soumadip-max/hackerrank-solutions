@@ -7,6 +7,12 @@
 # Language    pypy3
 # Status      Accepted
 # Submitted   2026-12-18, 09:06 p.m.
+# Technique   set-sorting-negative-indexing
+# Time        O(N log N)
+# Space       O(N)
+# Insight     The implementation removes duplicate scores using a set, sorts the remaining unique values, and selects the second-to-last element to identify the runner-up.
+# Interview   Before: "How would you find the second largest value in an array?" After: "I would use a set to filter duplicates and then sort the collection, which takes O(N log N) time. This approach correctly handles the runner-up requirement even when multiple participants share the top score."
+# Pitfalls    (1) Failing to remove duplicates with set() would cause the code to return the maximum value again if it appears multiple times.  (2) Accessing index -2 on a list with fewer than two unique elements will raise an IndexError.
 # ──────────────────────────────────────────────────
 
 if __name__ == '__main__':
