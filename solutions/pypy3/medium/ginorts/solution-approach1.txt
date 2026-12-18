@@ -1,0 +1,25 @@
+# ──────────────────────────────────────────────────
+# Link        https://www.hackerrank.com/challenges/ginorts/problem?isFullScreen=true
+# Problem     ginortS
+# Difficulty  Medium
+# Subdomain   Built-Ins
+# Platform    HackerRank
+# Language    pypy3
+# Status      Accepted
+# Submitted   2026-12-19, 03:23 a.m.
+# ──────────────────────────────────────────────────
+
+s = input().strip()
+
+def sort_key(c):
+    if c.islower():
+        return (0, c)
+    elif c.isupper():
+        return (1, c)
+    elif c.isdigit():
+        if int(c) % 2 == 1:
+            return (2, c)
+        else:
+            return (3, c)
+
+print(''.join(sorted(s, key=sort_key)))
