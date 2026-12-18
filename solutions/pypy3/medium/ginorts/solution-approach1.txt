@@ -7,6 +7,12 @@
 # Language    pypy3
 # Status      Accepted
 # Submitted   2026-12-19, 03:23 a.m.
+# Technique   custom-tuple-sort-key
+# Time        O(N log N)
+# Space       O(N)
+# Insight     The implementation maps each character to a tuple where the first element defines the primary category priority and the second element ensures lexicographical order within that category.
+# Interview   Before: "I would use multiple lists to partition the characters and sort them individually." After: "Using a custom sort key with a tuple (priority, character) is more concise and achieves O(N log N) time complexity while correctly handling the specific ordering of lowercase, uppercase, odd, and even digits."
+# Pitfalls    (1) Failing to handle the parity of digits correctly by using a single category for all numbers instead of splitting into odd and even.  (2) Incorrectly ordering the tuple categories, violating the requirement that lowercase letters precede uppercase, which precede digits.  (3) Assuming the default string sort order is sufficient without accounting for the specific priority rules defined for odd and even digits.
 # ──────────────────────────────────────────────────
 
 s = input().strip()
