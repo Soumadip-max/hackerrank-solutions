@@ -7,6 +7,12 @@
 # Language    pypy3
 # Status      Accepted
 # Submitted   2026-12-19, 03:22 a.m.
+# Technique   dictionary-mapping-and-formatting
+# Time        O(N * M)
+# Space       O(N * M)
+# Insight     The solution maps student names to lists of floating-point scores in a dictionary, then computes the arithmetic mean of the queried list and formats the result to two decimal places.
+# Interview   Before: "How would you calculate the average of a list of scores for a specific student?" After: "I store the records in a dictionary for O(1) lookup, then compute the sum divided by the length. This approach runs in O(N * M) time, where N is the number of students and M is the number of scores."
+# Pitfalls    (1) Failing to use the f-string format specifier :.2f results in incorrect decimal precision for values like 56.0.  (2) Assuming the input marks are integers when the problem requires floating-point precision for calculations.  (3) Neglecting to handle the case where the query_name might not exist in the dictionary, though the problem constraints imply valid input.
 # ──────────────────────────────────────────────────
 
 if __name__ == '__main__':
