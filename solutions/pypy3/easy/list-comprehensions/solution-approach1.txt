@@ -7,6 +7,12 @@
 # Language    pypy3
 # Status      Accepted
 # Submitted   2026-12-18, 09:05 p.m.
+# Technique   nested-list-comprehension
+# Time        O(x * y * z)
+# Space       O(x * y * z)
+# Insight     The implementation generates all coordinate triplets within the inclusive bounds of the cuboid dimensions and filters them based on the sum condition using a single nested list comprehension.
+# Interview   Before: "I would use three nested for-loops to iterate through the ranges and append valid coordinates to a list." After: "Using a list comprehension is more idiomatic in Python, achieving the same O(x * y * z) time complexity while maintaining the required lexicographic order by iterating through i, j, and k sequentially."
+# Pitfalls    (1) Using range(x) instead of range(x + 1) fails to include the upper bound dimension as required by the problem statement.  (2) Forgetting to filter the sum i + j + k != n results in including invalid coordinates in the final output list.
 # ──────────────────────────────────────────────────
 
 if __name__ == '__main__':
